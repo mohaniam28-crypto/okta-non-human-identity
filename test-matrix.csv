@@ -1,0 +1,43 @@
+Test ID,Category,Action,Expected,Historical observed result,Status,Provenance
+AUTH-01,Positive,Issue token via client credentials/private-key JWT with DPoP; handle nonce challenge,200; bound token,200 DPoP; okta.users.read; 3600 seconds,REPORTED_PASS,Dec 15 token and resource outputs
+AUTH-02,Positive,Read authorized synthetic user,200,200; one visible user in constrained test,REPORTED_PASS,Dec 15 token and resource outputs
+AUTH-03,Negative,Request ungranted okta.users.manage,Reject unauthorized scope,400 consent_required,REPORTED_PASS,Dec 15 token and resource outputs
+AUTH-04,Negative,Expired client JWT assertion,Reject client authentication,401 invalid_client,REPORTED_PASS,Dec 15 token and resource outputs
+AUTH-05,Negative,Assertion signed by wrong client key,Reject client authentication,401 invalid_client,REPORTED_PASS,Dec 15 token and resource outputs
+DPOP-01,Positive,Call authorized resource with valid proof,200,200,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-02,Negative,Omit proof,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-03,Negative,Proof with wrong HTTP method,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-04,Negative,Proof with wrong target URI,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-05,Negative,Proof has invalid access-token hash,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-06,Positive,First use of replay-test proof,200,200,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-07,Negative,Reuse the same replay-test proof,Reject replay,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-08,Positive,Valid proof in second regression,200,200,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-09,Negative,Wrong proof signing key,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-10,Negative,Stale proof timestamp (one hour old),Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-11,Negative,Future proof timestamp (one hour ahead),Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-12,Negative,Tampered proof signature,Reject,400,REPORTED_PASS,Dec 15 two proof regression summaries
+DPOP-13,Positive,Recovery using fresh valid proof,200,200,REPORTED_PASS,Dec 15 two proof regression summaries
+URI-01,Positive,Request via valid synthetic user ID/raw username,Authorized read,200 observed,REPORTED_PASS,Dec 15 URI RCA report summary
+URI-02,Negative,Observe mismatched encoded URI/proof case,Reject mismatched proof,400 observed; historical RCA fix reported,REPORTED_PASS,Dec 15 URI RCA report summary
+ROT-01,Positive,Use new V2 client credential and access resource,Successful token and read,200,REPORTED_PASS,Dec 15 later rotation/revocation output
+ROT-02,Negative,Use mismatched signing key/KID,Reject authentication,401,REPORTED_PASS,Dec 15 later rotation/revocation output
+ROT-03,Negative,Authenticate after retiring old key,Old credential rejected,401 invalid kid,REPORTED_PASS,Dec 15 later rotation/revocation output
+ROT-04,Positive,Authenticate and access with V2 after V1 retirement,Successful recovery,200,REPORTED_PASS,Dec 15 later rotation/revocation output
+ROT-05,Observation,Reuse earlier V1 token after retiring client key,Measure token state separately,200; old token remained usable in observed case,REPORTED_PASS,Dec 15 later rotation/revocation output
+REV-01,Positive,Revoke disposable previously issued access token,Successful request,200,REPORTED_PASS,Dec 15 later rotation/revocation output
+REV-02,Negative,Reuse explicitly revoked token,Reject token,401,REPORTED_PASS,Dec 15 later rotation/revocation output
+REV-03,Positive,Repeat revocation,Record idempotent behavior in tested context,200,REPORTED_PASS,Dec 15 later rotation/revocation output
+REV-04,Positive,Obtain new token and recover authorized access,200,200,REPORTED_PASS,Dec 15 later rotation/revocation output
+TF-01,Negative,Test generated service identity with invalid key/KID,Reject,401,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-02,Negative,Omit required proof,Reject,400,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-03,Positive,Access authorized assigned app,200,200,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-04,Negative,Access unauthorized app,403,403,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-05,Negative,Access unauthorized users resource,403,403,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-06,Negative,Access unauthorized groups resource,403,403,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-07,Negative,Access unauthorized System Log resource,403,403,REPORTED_PASS,Dec 15 Terraform runtime/inventory summary
+TF-08,Observation,Review historical Terraform runtime aggregate,Record suite result without double counting,11/11 reported; exact remaining case trace unavailable,PARTIAL,Dec 15 Terraform runtime/inventory summary
+TF-09,Observation,Review historical inventory test aggregate,Record distinct inventory suite,4/4 reported; per-case traces unavailable,PARTIAL,Dec 15 Terraform runtime/inventory summary
+NEXT-01,Positive,Recover sanitized original scripts and rerun offline CI,Repeatable offline validation,No source recovered or tests run in publication task,NOT_RUN,Planned; no execution claimed
+NEXT-02,Positive,"Audit and correlate token, key and resource events",Sanitized event correlation,Not independently evidenced,NOT_RUN,Planned; no execution claimed
+NEXT-03,Negative,"Workload/agent issuer, audience, role and action boundary checks",Unauthorized operation denied,Future workload/agent project,NOT_RUN,Planned; no execution claimed
+NEXT-04,Positive,Validate credential expiry monitoring and controlled rollback,Policy-consistent monitoring and recovery,Not independently evidenced,NOT_RUN,Planned; no execution claimed
